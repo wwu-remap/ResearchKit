@@ -37,6 +37,8 @@
 #import "ORKActiveStepCustomView.h"
 #import "ORKVerticalContainerView.h"
 
+#import "ORKContinueButton.h"
+
 #import "ORKActiveStepViewController_Internal.h"
 #import "ORKAudioRecorder.h"
 
@@ -85,7 +87,7 @@
     _audioContentView = [ORKAudioContentView new];
     _audioContentView.timeLeft = self.audioStep.stepDuration;
     _audioContentView.useRecordButton = self.audioStep.useRecordButton && self.audioStep.stepDuration == 0;
-    
+
     __weak typeof(self) weakSelf = self;
     [_audioContentView setViewEventHandler:^(ORKAudioContentViewEvent event) {
         [weakSelf handleContentViewEvent:event];
@@ -96,6 +98,40 @@
     }
 
     self.activeStepView.activeCustomView = _audioContentView;
+
+    // Add Done button
+    ORKContinueButton *doneButton = [[ORKContinueButton alloc] init];
+    [doneButton setTitle:ORKLocalizedString(@"BUTTON_DONE", nil) forState:UIControlStateNormal];
+    [doneButton addTarget:self action:@selector(doneButtonTapped:) forControlEvents:UIControlEventTouchUpInside];
+    doneButton.hidden = YES; // Initially hidden
+    [self.view addSubview:doneButton];
+
+    // Layout Done button (adjust constraints as needed)
+    doneButton.translatesAutoresizingMaskIntoConstraints = NO;
+    [NSLayoutConstraint activateConstraints:@[
+        [doneButton.topAnchor constraintEqualToAnchor:_audioContentView.bottomAnchor constant:20], // Below the audio content view
+        [doneButton.leadingAnchor constraintEqualToAnchor:_audioContentView.leadingAnchor constant:0],   // Left margin
+        [doneButton.trailingAnchor constraintEqualToAnchor:_audioContentView.trailingAnchor constant:0], // Right margin
+        [doneButton.heightAnchor constraintEqualToConstant:44] // Standard button height
+    ]];
+
+    // Start timer for minDuration
+    if (self.audioStep.minDuration > 0) {
+        [NSTimer scheduledTimerWithTimeInterval:self.audioStep.minDuration
+                                         target:self
+                                       selector:@selector(showDoneButton:)
+                                       userInfo:doneButton
+                                        repeats:NO];
+    }
+}
+
+- (void)showDoneButton:(NSTimer *)timer {
+    UIButton *doneButton = (UIButton *)timer.userInfo;
+    doneButton.hidden = NO;
+}
+
+- (void)doneButtonTapped:(UIButton *)sender {
+    [self finish];
 }
 
 - (void)handleContentViewEvent:(ORKAudioContentViewEvent)event {

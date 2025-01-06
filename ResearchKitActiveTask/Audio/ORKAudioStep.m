@@ -44,6 +44,7 @@
         self.shouldShowDefaultTimer = NO;
         self.shouldStartTimerAutomatically = YES;
         self.useRecordButton = NO;
+        self.minDuration = 0; // Default value
     }
     return self;
 }

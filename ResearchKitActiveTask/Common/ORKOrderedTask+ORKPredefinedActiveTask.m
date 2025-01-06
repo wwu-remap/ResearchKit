@@ -582,6 +582,7 @@ NSString *const ORKAudioTooLoudStepIdentifier = @"audio.tooloud";
                                    speechInstruction:(nullable NSString *)speechInstruction
                               shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
                                             duration:(NSTimeInterval)duration
+                                         minDuration:(NSTimeInterval)minDuration
                                    recordingSettings:(nullable NSDictionary *)recordingSettings
                                      checkAudioLevel:(BOOL)checkAudioLevel
                                              options:(ORKPredefinedTaskOption)options {
@@ -655,6 +656,7 @@ NSString *const ORKAudioTooLoudStepIdentifier = @"audio.tooloud";
         step.recorderConfigurations = @[[[ORKAudioRecorderConfiguration alloc] initWithIdentifier:ORKAudioRecorderIdentifier
                                                                                  recorderSettings:recordingSettings]];
         step.stepDuration = duration;
+        step.minDuration = minDuration;
         step.shouldContinueOnFinish = YES;
         
         ORKStepArrayAddStep(steps, step);

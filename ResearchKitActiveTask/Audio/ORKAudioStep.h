@@ -49,6 +49,8 @@ ORK_CLASS_AVAILABLE
  */
 @property (nonatomic) BOOL useRecordButton;
 
+@property (nonatomic) NSTimeInterval minDuration;
+
 @end
 
 NS_ASSUME_NONNULL_END
