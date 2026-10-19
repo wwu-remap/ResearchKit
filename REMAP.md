@@ -18,6 +18,8 @@ Diese aktivieren `ORKAudioStep.allowsEarlyFinish` und verwenden ansonsten die Up
 - Die Tap-Aktion prüft Aufnahmezustand und Mindestdauer erneut und ruft den regulären `finish`-Pfad auf.
 - Automatisches Ende bei `duration` bleibt aktiv; alte Timer-Callbacks sowie weitere Taps nach Abschluss werden ignoriert.
 - Beide Eigenschaften werden kopiert, per Secure Coding und JSON gespeichert und beim Gleichheitsvergleich berücksichtigt.
+- Bei frühem Abschluss entscheidet ausschließlich der Aufnahme-Timer über das automatische Ende; ein alter Abschluss-Callback des Basisklassen-Timers kann eine neu gestartete Aufnahme nicht beenden.
+  Die Korrektur und der zugehörige Regressionstest entsprechen [Upstream-PR #1623](https://github.com/ResearchKit/ResearchKit/pull/1623).
 
 ## Navigationslayout
 
@@ -47,3 +49,10 @@ ReMAP bleibt bei iOS 18; das Deployment-Target-Override gilt daher auch für das
 Echte Audiodaten werden von ResearchKit im Simulator nicht aufgezeichnet (`TARGET_IPHONE_SIMULATOR`).
 Audioqualität, tatsächliche Dateidauer, Unterbrechungen und Upload müssen zusätzlich auf einem iPhone geprüft werden.
 Die konkrete App-Abnahme wird in `../remap-ios/docs/researchkit-upgrade-3.4.2.md` dokumentiert.
+
+## Zusätzliche Timer-Korrektur
+
+Die Timer-Korrektur wurde am 19. Oktober 2026 aus dem Upstream-Kandidaten `1cae8131` in diesen Fork übernommen.
+Der Kandidat wurde auf einem iPhone 15 Pro mit iOS 26.6.2 und echtem `AVAudioRecorder` geprüft: früher Abschluss (2,473 Sekunden), automatisches Ende (5,033 Sekunden) und Neustart mit absichtlich ausgelösten alten Timer-Callbacks (5,033 Sekunden) bestanden.
+Alle drei finalen Aufnahmen waren vollständig dekodierbar, Mono mit 48 kHz.
+Der Fork behält seine separate Navigationslayout-Korrektur; der Upstream-PR enthält sie nicht.

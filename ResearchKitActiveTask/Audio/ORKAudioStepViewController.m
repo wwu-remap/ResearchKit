@@ -228,6 +228,16 @@
     _audioContentView.finished = NO;
 }
 
+- (void)countDownTimerFired:(ORKActiveStepTimer *)timer finished:(BOOL)finished {
+    // For early-finish recordings, only the audio timer may complete the step.
+    // The superclass timer starts before the recorder and may have queued a
+    // completion callback before a recording was restarted.
+    if (self.audioStep.allowsEarlyFinish && finished) {
+        return;
+    }
+    [super countDownTimerFired:timer finished:finished];
+}
+
 - (BOOL)shouldRunTimerIndefinitely {
     return [self audioStep].useRecordButton == YES && [self audioStep].stepDuration == 0;
 }

@@ -215,4 +215,17 @@
     XCTAssertFalse(vc.finished);
     [timer reset];
 }
+
+- (void)testOldSuperclassTimerCannotFinishRestartedRecording {
+    ReMAPAudioControllerSpy *controller = [self controllerWithMinimum:60];
+    [controller start];
+    ORKActiveStepTimer *oldTimer = [controller valueForKey:@"activeStepTimer"];
+    [controller suspend];
+    [controller start];
+    oldTimer.handler(oldTimer, YES);
+    XCTAssertFalse(controller.finished);
+    XCTAssertFalse([controller canFinishEarly]);
+    [controller finish];
+}
+
 @end
