@@ -49,6 +49,20 @@ ORK_CLASS_AVAILABLE
  */
 @property (nonatomic) BOOL useRecordButton;
 
+/**
+ Enables the Done button during an automatically started, timed recording.
+ Defaults to NO, preserving the standard ResearchKit audio task behavior.
+ Not supported together with useRecordButton.
+ */
+@property (nonatomic) BOOL allowsEarlyFinish;
+
+/**
+ Minimum active recording time before Done is enabled when allowsEarlyFinish is YES.
+ Must be finite, nonnegative and no greater than stepDuration. Zero allows finishing
+ immediately after recording starts. Suspended time does not count. Defaults to zero.
+ */
+@property (nonatomic) NSTimeInterval minDuration;
+
 @end
 
 NS_ASSUME_NONNULL_END

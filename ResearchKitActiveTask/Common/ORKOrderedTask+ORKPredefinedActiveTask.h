@@ -678,6 +678,30 @@ FOUNDATION_EXPORT NSString * const ORKStreamingAudioRecorderIdentifier;
                                              options:(ORKPredefinedTaskOption)options
                                      outputDirectory:(nullable NSURL*)outputDirectory;
 
+/// ReMAP audio task with an optional early completion after minDuration seconds of recording.
+/// Zero permits immediate completion after start; duration still controls automatic completion.
++ (ORKNavigableOrderedTask *)audioTaskWithIdentifier:(NSString *)identifier
+                              intendedUseDescription:(nullable NSString *)intendedUseDescription
+                                   speechInstruction:(nullable NSString *)speechInstruction
+                              shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
+                                            duration:(NSTimeInterval)duration
+                                         minDuration:(NSTimeInterval)minDuration
+                                   recordingSettings:(nullable NSDictionary *)recordingSettings
+                                     checkAudioLevel:(BOOL)checkAudioLevel
+                                             options:(ORKPredefinedTaskOption)options;
+
+/// As above, with an explicit recording output directory.
++ (ORKNavigableOrderedTask *)audioTaskWithIdentifier:(NSString *)identifier
+                              intendedUseDescription:(nullable NSString *)intendedUseDescription
+                                   speechInstruction:(nullable NSString *)speechInstruction
+                              shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
+                                            duration:(NSTimeInterval)duration
+                                         minDuration:(NSTimeInterval)minDuration
+                                   recordingSettings:(nullable NSDictionary *)recordingSettings
+                                     checkAudioLevel:(BOOL)checkAudioLevel
+                                             options:(ORKPredefinedTaskOption)options
+                                     outputDirectory:(nullable NSURL *)outputDirectory;
+
 /// Returns a predefined task that consists of two finger tapping (Optionally with a hand specified)
 ///
 /// In a two finger tapping task, the participant is asked to rhythmically and alternately tap two

@@ -633,6 +633,53 @@ NSString *const ORKAudioTooLoudStepIdentifier = @"audio.tooloud";
                                    speechInstruction:(nullable NSString *)speechInstruction
                               shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
                                             duration:(NSTimeInterval)duration
+                                         minDuration:(NSTimeInterval)minDuration
+                                   recordingSettings:(nullable NSDictionary *)recordingSettings
+                                     checkAudioLevel:(BOOL)checkAudioLevel
+                                             options:(ORKPredefinedTaskOption)options {
+    return [self audioTaskWithIdentifier:identifier
+                     intendedUseDescription:intendedUseDescription
+                           speechInstruction:speechInstruction
+                      shortSpeechInstruction:shortSpeechInstruction
+                                    duration:duration
+                                 minDuration:minDuration
+                           recordingSettings:recordingSettings
+                             checkAudioLevel:checkAudioLevel
+                                     options:options
+                             outputDirectory:nil];
+}
+
++ (ORKNavigableOrderedTask *)audioTaskWithIdentifier:(NSString *)identifier
+                              intendedUseDescription:(nullable NSString *)intendedUseDescription
+                                   speechInstruction:(nullable NSString *)speechInstruction
+                              shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
+                                            duration:(NSTimeInterval)duration
+                                         minDuration:(NSTimeInterval)minDuration
+                                   recordingSettings:(nullable NSDictionary *)recordingSettings
+                                     checkAudioLevel:(BOOL)checkAudioLevel
+                                             options:(ORKPredefinedTaskOption)options
+                                     outputDirectory:(nullable NSURL *)outputDirectory {
+    ORKNavigableOrderedTask *task = [self audioTaskWithIdentifier:identifier
+                     intendedUseDescription:intendedUseDescription
+                           speechInstruction:speechInstruction
+                      shortSpeechInstruction:shortSpeechInstruction
+                                    duration:duration
+                           recordingSettings:recordingSettings
+                             checkAudioLevel:checkAudioLevel
+                                     options:options
+                             outputDirectory:outputDirectory];
+    ORKAudioStep *step = (ORKAudioStep *)[task stepWithIdentifier:ORKAudioStepIdentifier];
+    step.allowsEarlyFinish = YES;
+    step.minDuration = minDuration;
+    [step validateParameters];
+    return task;
+}
+
++ (ORKNavigableOrderedTask *)audioTaskWithIdentifier:(NSString *)identifier
+                              intendedUseDescription:(nullable NSString *)intendedUseDescription
+                                   speechInstruction:(nullable NSString *)speechInstruction
+                              shortSpeechInstruction:(nullable NSString *)shortSpeechInstruction
+                                            duration:(NSTimeInterval)duration
                                    recordingSettings:(nullable NSDictionary *)recordingSettings
                                      checkAudioLevel:(BOOL)checkAudioLevel
                                              options:(ORKPredefinedTaskOption)options {
