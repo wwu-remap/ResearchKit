@@ -19,6 +19,13 @@ Diese aktivieren `ORKAudioStep.allowsEarlyFinish` und verwenden ansonsten die Up
 - Automatisches Ende bei `duration` bleibt aktiv; alte Timer-Callbacks sowie weitere Taps nach Abschluss werden ignoriert.
 - Beide Eigenschaften werden kopiert, per Secure Coding und JSON gespeichert und beim Gleichheitsvergleich berücksichtigt.
 
+## Navigationslayout
+
+3.4.2 verankert die Safe Area des eingebetteten Navigationscontrollers an den äußeren Kanten des Task-Controllers.
+Unter iOS 26.5 verschob dies die Navigation im lokalen Test um 62 Punkte nach oben; „Abbrechen“ lag im Statusleistenbereich und reagierte nicht auf Taps.
+Der Fork verankert stattdessen die View-Kanten des eingebetteten Controllers.
+Die Safe Area bleibt dadurch Aufgabe des Navigationscontrollers; ReMAP prüft Containergrenzen und den echten Abbruchablauf.
+
 ## Lokale Verifikation
 
 Die Regressionstests liegen in `ResearchKitTests/StepBoundaryTests/ORKAudioEarlyFinishTests.m` und `ResearchKitTests/ORKAudioStepSerializationTest.swift`.

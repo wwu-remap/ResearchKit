@@ -206,11 +206,13 @@ static NSString *const _ChildNavigationControllerRestorationKey = @"childNavigat
 
     _childNavigationController.view.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:_childNavigationController.view];
+    // Pin the container itself. Pinning its safe area to our edges moves the
+    // navigation bar into the status bar and makes Cancel unreachable on iOS 26.
     NSArray *constraints = @[
-        [_childNavigationController.view.safeAreaLayoutGuide.topAnchor constraintEqualToAnchor:self.view.topAnchor],
-        [_childNavigationController.view.safeAreaLayoutGuide.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
-        [_childNavigationController.view.safeAreaLayoutGuide.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
-        [_childNavigationController.view.safeAreaLayoutGuide.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [_childNavigationController.view.topAnchor constraintEqualToAnchor:self.view.topAnchor],
+        [_childNavigationController.view.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+        [_childNavigationController.view.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [_childNavigationController.view.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
     ];
     [NSLayoutConstraint activateConstraints:constraints];
 
